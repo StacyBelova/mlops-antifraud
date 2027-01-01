@@ -15,3 +15,12 @@ resource "yandex_storage_bucket" "antifraud" {
   bucket    = var.bucket_name
   folder_id = var.folder_id
 }
+
+resource "yandex_storage_bucket_iam_binding" "uploader" {
+  bucket = yandex_storage_bucket.antifraud.bucket
+  role   = "storage.uploader"
+
+  members = [
+    "serviceAccount:ajeubma8aan5vt4gtalo"
+  ]
+}
