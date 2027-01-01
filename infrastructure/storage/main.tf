@@ -14,8 +14,13 @@ provider "yandex" {
 resource "yandex_storage_bucket" "antifraud" {
   bucket    = var.bucket_name
   folder_id = var.folder_id
-}
 
+  anonymous_access_flags {
+    read        = true
+    list        = true
+    config_read = false
+  }
+}
 resource "yandex_storage_bucket_iam_binding" "uploader" {
   bucket = yandex_storage_bucket.antifraud.bucket
   role   = "storage.uploader"
